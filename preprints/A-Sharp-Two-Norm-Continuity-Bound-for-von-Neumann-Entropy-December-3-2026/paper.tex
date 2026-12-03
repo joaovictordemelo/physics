@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\title{A Sharp Two-Norm Continuity Bound for von Neumann Entropy\\\large A deduction of the Jabbour--Datta conjecture from the Jordan--Hahn entropy inequality}
+\author{Jo\~ao V\'ictor de Mello}
+\date{December 3, 2026 \quad\textbullet\quad Research note for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive Conjecture 1 of Jabbour and Datta (arXiv:2310.17329v3, Eq.~(108)) from the published Jordan--Hahn entropy inequality of Audenaert et al. The argument uses the orthogonality of the positive and negative parts of a state difference and a capped-spectrum majorization estimate. The resulting bound is sharp at every feasible pair of trace and operator-norm distances. We supply the commuting extremizers for completeness, without claiming novelty for that construction. Historical priority for the deduction has not been established.
+\end{abstract}
+\section{Statement}
+All logarithms are to base two, with $0\log 0=0$. Write $h(t)=-t\log t-(1-t)\log(1-t)$ and $S(\rho)=-\tr(\rho\log\rho)$. For density matrices $\rho,\sigma$ on $\mathbb C^d$, $d\ge2$, let $\eps=\tfrac12\|\rho-\sigma\|_1$ and $\nu=\|\rho-\sigma\|_\infty$. If $\eps>0$, set
+\[
+k=\lfloor\eps/\nu\rfloor,\qquad \mu=\eps-k\nu,\qquad r=\lceil\eps/\nu\rceil,\qquad m=d-r.
+\]
+Define $f_d(0,0)=0$ and otherwise
+\begin{equation}\label{eq:bound}
+f_d(\eps,\nu)=h(\eps)+k\nu\log\nu+\mu\log\mu
++\eps\log m-\eps\log\eps.
+\end{equation}
+This agrees with Eq.~(18) of \cite{JD} on the feasible distance domain.
+\begin{theorem}\label{thm:main}
+For every pair of density matrices, $|S(\rho)-S(\sigma)|\le f_d(\eps,\nu)$. For every feasible distance pair, equality holds for some commuting density matrices. Thus the maximum entropy difference at those exact distances is $f_d(\eps,\nu)$.
+\end{theorem}
+\section{Proof of the upper bound}
+If $\eps=0$, the matrices coincide. Otherwise write the normalized Jordan--Hahn decomposition
+\[
+\rho-\sigma=\eps(\tau_+-\tau_-),\qquad \tau_+\tau_-=0,
+\]
+where $\tau_\pm$ are density matrices. Theorem 1, Eq.~(19), of Audenaert et al. \cite{AB} gives, after conversion from natural logarithms to base two,
+\begin{equation}\label{eq:ab}
+S(\rho)-S(\sigma)\le h(\eps)+\eps\bigl(S(\tau_+)-S(\tau_-)\bigr).
+\end{equation}
+This published result requires no commutativity assumption on $\rho,\sigma$. Put $\beta=\nu/\eps$. The spectral decomposition of the Hermitian difference implies $\|\tau_\pm\|_\infty\le\beta\le1$, since each of the two positive parts has trace $\eps$. Thus $\rank(\tau_\pm)\ge\lceil1/\beta\rceil=r$. Orthogonality of supports implies their ranks sum to at most $d$. Consequently $d\ge2r$ and each rank is at most $m=d-r$. This is also the rank constraint in Lemma 2 of \cite{JD}. In particular,
+\begin{equation}\label{eq:rank}
+S(\tau_+)\le\log m.
+\end{equation}
+\begin{lemma}[Capped spectrum]
+If $\tau$ is a density matrix and $\|\tau\|_\infty\le\beta$, let $k=\lfloor1/\beta\rfloor$ and $t=1-k\beta$. Then
+\[S(\tau)\ge-k\beta\log\beta-t\log t.\]
+\end{lemma}
+\begin{proof}
+Let $\lambda$ be the decreasing spectrum of $\tau$. The vector $v$ with $k$ entries equal to $\beta$, a remainder $t$ when nonzero, and zeros elsewhere is a decreasing probability vector (its support fits because $\rank\tau\ge\lceil1/\beta\rceil$). For each $j\le k$, $\sum_{i\le j}\lambda_i\le j\beta=\sum_{i\le j}v_i$; for $j>k$, the latter sum is one. Total sums agree. Hence $\lambda\prec v$. Schur concavity of Shannon entropy proves the claim.
+\end{proof}
+Apply the lemma to $\tau_-$ with $t=\mu/\eps$. Combining with \eqref{eq:ab} and \eqref{eq:rank} gives
+\begin{align*}
+S(\rho)-S(\sigma)&\le h(\eps)+\eps\log m
++k\nu\log(\nu/\eps)+\mu\log(\mu/\eps)\\
+&=f_d(\eps,\nu),
+\end{align*}
+using $k\nu+\mu=\eps$ and interpreting the remainder term as zero when $\mu=0$. Interchanging the two states proves the absolute-value inequality.
+\section{Feasible distances and exact attainment}
+The necessary nonzero-distance conditions are $0<\nu\le\eps\le1$ and $2r\le d$. They are sufficient by the following construction, equivalent to the extremizers described in Section VI of \cite{JD}. Decompose $\mathbb C^d=\mathbb C^r\oplus\mathbb C^m$ and take
+\[
+A=\operatorname{diag}(\underbrace{\beta,\ldots,\beta}_{k},t),\qquad B=I_m/m,
+\]
+omitting the last entry of $A$ when $t=0$. These are states; $m\ge r$ implies $1/m\le\beta$. Define
+\[
+\sigma=A\oplus0_m,\qquad \rho=(1-\eps)A\oplus\eps B.
+\]
+They commute, and their difference is $-\eps A\oplus\eps B$. Hence $\tfrac12\|\rho-\sigma\|_1=\eps$ and $\|\rho-\sigma\|_\infty=\eps\max(\beta,1/m)=\nu$. Direct-sum entropy gives
+\begin{align*}
+S(\rho)-S(\sigma)&=h(\eps)+\eps\bigl(\log m-S(A)\bigr)\\
+&=h(\eps)+\eps\log m+k\nu\log(\nu/\eps)+\mu\log(\mu/\eps)\\
+&=f_d(\eps,\nu).
+\end{align*}
+This is nonnegative since $S(A)\le\log r\le\log m$. The zero-distance case is attained by any identical pair. This completes Theorem~\ref{thm:main}.\hfill$\square$
+\section{Scope and verification status}
+The deduction uses a published theorem, not an additional conjecture. It addresses the exact-distance formulation rather than a bound for arbitrary upper limits on the distances. The proof covers noncommuting states, integer and noninteger ratios, and the boundary $\eps=1$. The equality construction is already described in \cite{JD}; no priority claim is made. The accompanying Lean file is a limited scalar certificate with explicit mathematical premises, not a formalization of the quantum theorem or majorization argument. Independent review and full machine verification remain outstanding.
+\begin{thebibliography}{9}
+\bibitem{JD} M. G. Jabbour and N. Datta, \emph{Tightening continuity bounds for entropies and bounds on quantum capacities}, arXiv:2310.17329v3 (2025), Eqs.~(18)--(19), (108), Section VI. \url{https://arxiv.org/abs/2310.17329v3}.
+\bibitem{AB} K. Audenaert, B. Bergh, N. Datta, M. G. Jabbour, A. Capel and P. Gondolf, \emph{Continuity bounds for quantum entropies arising from a fundamental entropic inequality}, arXiv:2408.15306v4 (2025), Theorem 1, Eq.~(19). DOI: \href{https://doi.org/10.1109/TIT.2025.3586478}{10.1109/TIT.2025.3586478}.
+\bibitem{M} MathDB problem 382242, \emph{Uniform tight continuity bound for von Neumann entropy}. \url{https://mathdb.com/p/382242/uniform-tight-continuity-bound-for-von-neumann-entropy}.
+\end{thebibliography}
+\end{document}
